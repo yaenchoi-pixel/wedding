@@ -818,7 +818,7 @@ function sheet(id){
 /* ============ RSVP → 구글 시트 ============
    아래 RSVP_ENDPOINT 에 Apps Script '웹 앱 URL'(https://script.google.com/macros/s/…/exec)을 넣으면
    응답이 구글 시트에 한 줄씩 저장됩니다. 비어 있으면 화면 안내만 나옵니다. */
-const RSVP_ENDPOINT="";
+const RSVP_ENDPOINT="https://script.google.com/macros/s/AKfycbx7HR5EEBZFhu_H9o70ddMz5lCkTLv-qSPAB6KLAP1Fty_TiCTivBZegW_XHfPaiktE/exec";
 (function(){
   const f=$("rsvpForm"), btn=$("rsvpSend");
   $("rCount").innerHTML=Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join("");
