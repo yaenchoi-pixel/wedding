@@ -800,16 +800,15 @@ document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("open"))r
 
 /* ============ 실제 네이버 지도 ============
    NAVER_MAP_KEY 에 네이버 클라우드 Maps의 Client ID만 넣으면 실제 네이버 지도가 나옵니다.
-   좌표(CHURCH_LAT/LNG)가 비어 있으면 주소로 위치를 자동으로 찾습니다(Geocoding 사용 설정 필요).
    키가 비어 있거나 인증에 실패하면 지금의 그림 약도가 그대로 보입니다. */
 const NAVER_MAP_KEY="kqkdx0jdn2";          // 예: "abcd1234efgh"
-const CHURCH_LAT=null, CHURCH_LNG=null;   // 선택: 예 35.0912, 129.0423
+const CHURCH_LAT=35.0910980, CHURCH_LNG=129.0454424;   // 제일영도교회 (네이버 좌표)
 function drawMapFallback(){ const b=$("mapBox"); b.classList.remove("live"); [...b.children].forEach(c=>{if(c.id!=="mapSvg")c.remove()}); }
 window.navermap_authFailure=drawMapFallback;   // 키 인증 실패 → 그림 약도로 되돌림
 (function(){
   if(!NAVER_MAP_KEY) return;
   const sc=document.createElement("script");
-  sc.src=`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(NAVER_MAP_KEY)}&submodules=geocoder`;
+  sc.src=`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(NAVER_MAP_KEY)}`;
   sc.onload=()=>{
     const show=(lat,lng)=>{
       try{
@@ -818,16 +817,14 @@ window.navermap_authFailure=drawMapFallback;   // 키 인증 실패 → 그림 �
         const map=new naver.maps.Map(box,{center:pos,zoom:17,scaleControl:false,mapDataControl:false,
           zoomControl:true,zoomControlOptions:{style:naver.maps.ZoomControlStyle.SMALL,position:naver.maps.Position.TOP_RIGHT},
           logoControlOptions:{position:naver.maps.Position.BOTTOM_RIGHT}});
-        new naver.maps.Marker({position:pos,map});
+        new naver.maps.Marker({position:pos,map,icon:{
+          content:'<div style="position:relative;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center">'+
+            '<div style="background:#1b1a17;color:#f8f4eb;font:600 12px/1 Pretendard Variable,Pretendard,sans-serif;padding:7px 10px;border-radius:3px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)">제일영도교회</div>'+
+            '<div style="width:0;height:0;border:6px solid transparent;border-top-color:#1b1a17;margin-top:-1px"></div></div>',
+          anchor:new naver.maps.Point(0,0)}});
       }catch(e){ drawMapFallback(); }
     };
-    if(CHURCH_LAT!=null&&CHURCH_LNG!=null) return show(CHURCH_LAT,CHURCH_LNG);
-    try{
-      naver.maps.Service.geocode({query:ADDRESS},(st,res)=>{
-        const a=st===naver.maps.Service.Status.OK&&res.v2&&res.v2.addresses&&res.v2.addresses[0];
-        if(a) show(+a.y,+a.x);
-      });
-    }catch(e){}
+    show(CHURCH_LAT,CHURCH_LNG);
   };
   document.head.appendChild(sc);
 })();
