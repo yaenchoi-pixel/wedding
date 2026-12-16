@@ -819,6 +819,25 @@ function sheet(id){
    아래 RSVP_ENDPOINT 에 Apps Script '웹 앱 URL'(https://script.google.com/macros/s/…/exec)을 넣으면
    응답이 구글 시트에 한 줄씩 저장됩니다. 비어 있으면 화면 안내만 나옵니다. */
 const RSVP_ENDPOINT="https://script.google.com/macros/s/AKfycbx7HR5EEBZFhu_H9o70ddMz5lCkTLv-qSPAB6KLAP1Fty_TiCTivBZegW_XHfPaiktE/exec";
+/* 구글로 보내기: ① sendBeacon → ② 숨은 폼 전송(iframe) 순서로 시도.
+   두 방식 모두 브라우저의 교차 출처 제한을 받지 않아 카카오톡·사파리에서도 동작합니다. */
+function sendRSVP(data){
+  try{
+    if(navigator.sendBeacon && navigator.sendBeacon(RSVP_ENDPOINT,data)) return Promise.resolve(true);
+  }catch(e){}
+  return new Promise(res=>{
+    try{
+      const name="rsvp_"+Date.now();
+      const ifr=document.createElement("iframe");ifr.name=name;ifr.style.display="none";ifr.setAttribute("aria-hidden","true");
+      const form=document.createElement("form");form.method="POST";form.action=RSVP_ENDPOINT;form.target=name;form.style.display="none";
+      for(const [k,v] of data){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;form.appendChild(i)}
+      document.body.append(ifr,form);
+      let done=false;const fin=()=>{if(done)return;done=true;setTimeout(()=>{form.remove();ifr.remove()},1500);res(true)};
+      ifr.addEventListener("load",fin);setTimeout(fin,2500);
+      form.submit();
+    }catch(e){res(false)}
+  });
+}
 (function(){
   const f=$("rsvpForm"), btn=$("rsvpSend");
   $("rCount").innerHTML=Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join("");
@@ -841,13 +860,9 @@ const RSVP_ENDPOINT="https://script.google.com/macros/s/AKfycbx7HR5EEBZFhu_H9o70
     });
     if(RSVP_ENDPOINT){
       sending=true; const label=btn.textContent; btn.textContent="전달 중…"; btn.disabled=true;
-      try{
-        await fetch(RSVP_ENDPOINT,{method:"POST",mode:"no-cors",body:data});
-      }catch(e){
-        sending=false;btn.textContent=label;btn.disabled=false;
-        return toast("전달에 실패했어요. 잠시 후 다시 시도해 주세요.");
-      }
+      const ok=await sendRSVP(data);
       sending=false;btn.textContent=label;btn.disabled=false;
+      if(!ok) return toast("전달에 실패했어요. 잠시 후 다시 시도해 주세요.");
     }
     toast(`${name}님의 참석 여부가 전달되었습니다.`);
     f.reset();f.querySelectorAll(".opt.on").forEach(x=>x.classList.remove("on"));
