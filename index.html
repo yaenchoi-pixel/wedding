@@ -819,23 +819,23 @@ function sheet(id){
    아래 RSVP_ENDPOINT 에 Apps Script '웹 앱 URL'(https://script.google.com/macros/s/…/exec)을 넣으면
    응답이 구글 시트에 한 줄씩 저장됩니다. 비어 있으면 화면 안내만 나옵니다. */
 const RSVP_ENDPOINT="https://script.google.com/macros/s/AKfycbx7HR5EEBZFhu_H9o70ddMz5lCkTLv-qSPAB6KLAP1Fty_TiCTivBZegW_XHfPaiktE/exec";
-/* 구글로 보내기: ① sendBeacon → ② 숨은 폼 전송(iframe) 순서로 시도.
-   두 방식 모두 브라우저의 교차 출처 제한을 받지 않아 카카오톡·사파리에서도 동작합니다. */
+/* 구글로 보내기: 숨은 폼을 iframe으로 전송 (차단 기능의 영향을 가장 덜 받는 방식).
+   폼 전송이 불가능한 아주 드문 경우에만 sendBeacon 사용. */
 function sendRSVP(data){
-  try{
-    if(navigator.sendBeacon && navigator.sendBeacon(RSVP_ENDPOINT,data)) return Promise.resolve(true);
-  }catch(e){}
   return new Promise(res=>{
     try{
       const name="rsvp_"+Date.now();
       const ifr=document.createElement("iframe");ifr.name=name;ifr.style.display="none";ifr.setAttribute("aria-hidden","true");
-      const form=document.createElement("form");form.method="POST";form.action=RSVP_ENDPOINT;form.target=name;form.style.display="none";
+      const form=document.createElement("form");form.method="POST";form.action=RSVP_ENDPOINT;form.target=name;
+      form.acceptCharset="UTF-8";form.style.display="none";
       for(const [k,v] of data){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;form.appendChild(i)}
       document.body.append(ifr,form);
-      let done=false;const fin=()=>{if(done)return;done=true;setTimeout(()=>{form.remove();ifr.remove()},1500);res(true)};
-      ifr.addEventListener("load",fin);setTimeout(fin,2500);
+      let done=false;const fin=()=>{if(done)return;done=true;setTimeout(()=>{form.remove();ifr.remove()},3000);res(true)};
+      ifr.addEventListener("load",fin);setTimeout(fin,3000);
       form.submit();
-    }catch(e){res(false)}
+    }catch(e){
+      try{res(!!(navigator.sendBeacon&&navigator.sendBeacon(RSVP_ENDPOINT,data)))}catch(_){res(false)}
+    }
   });
 }
 (function(){
