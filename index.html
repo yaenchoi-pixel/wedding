@@ -8,7 +8,7 @@
 <!-- 카카오톡·문자 링크 미리보기 -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="김한결 ♥ 최예은 결혼합니다" />
-<meta property="og:description" content="2027년 3월 13일 토요일 낮 12시 · 제일영도교회 예배당" />
+<meta property="og:description" content="2027년 3월 13일 토요일 낮 12시&#10;제일영도교회 예배당" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:image" content="https://yaenchoi-pixel.github.io/wedding/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -200,6 +200,11 @@ section{position:relative;padding:58px 28px;text-align:center}
 mark{background:linear-gradient(transparent 58%,#e3dcc4 58%);color:inherit;padding:0 2px}
 .notice{margin:34px 0 0;font-size:15px;line-height:2;font-weight:500}
 .way--em{padding:24px 16px 26px;background:var(--card)}
+.route{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;align-items:center}
+.route li{display:flex;flex-direction:column;align-items:center;gap:6px}
+.route li+li::before{content:"";display:block;width:1px;height:16px;background:var(--line);margin:4px 0 6px}
+.route span{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 11.5px/22px var(--sans);text-align:center}
+.route p{margin:0}
 
 /* ================= GUESTBOOK ================= */
 .gb__grid{display:grid;grid-template-columns:1fr 1fr;gap:0;text-align:left}
@@ -336,7 +341,6 @@ select.field{appearance:none;-webkit-appearance:none;background:var(--card) url(
   <section class="hero">
     <div class="hero__photo fade"><img src="photos/hero.jpg" alt="손을 흔드는 신랑 신부" /><span class="hero__word">Love</span></div>
     <div class="verse fade">
-      <div class="verse__ref">1 CORINTHIANS 13:13</div>
       <p class="verse__text" data-hand>그런즉 믿음, 소망, 사랑,<br/>이 세 가지는 항상 있을 것인데<br/>그 중의 제일은 사랑이라.</p>
       <div class="verse__src">고린도전서 13장 13절</div>
     </div>
@@ -413,9 +417,13 @@ select.field{appearance:none;-webkit-appearance:none;background:var(--card) url(
     </div>
     <p class="notice fade"><mark>교통이 혼잡할 수 있으므로<br/>대중교통 이용을 권장드립니다.</mark></p>
     <div class="way fade">
-      <div><h4>지하철</h4><p>1호선 <b>남포역 6번 출구</b>에서 버스로 환승</p></div>
-      <div class="way--em"><h4>셔틀버스</h4><p><mark>○○역 ↔ 제일영도교회 셔틀버스 운행</mark></p><p><b>탑승장소</b> ○○역 ○번 출구 앞<br/><b>운행시간</b> 오전 ○○:○○ ~ ○○:○○<br/>(배차 간격 ○분)<br/>예식 후 ○○역까지 운행합니다.</p></div>
-      <div><h4>버스</h4><p>남포역 6번 출구 앞 정류장에서 승차<br/><mark>8 · 17 · 30 · 88 · 113 · 186 · 190번</mark><br/><b>해동병원</b> 하차 후 도보 2분</p></div>
+      <div class="way--em"><h4>지하철 + 버스</h4>
+        <ol class="route">
+          <li><span>1</span><p>지하철 1호선 <b>남포역</b> 하차 후<br/><b>6번 출구</b>로 나와 주세요</p></li>
+          <li><span>2</span><p>출구 앞 정류장에서 버스 승차<br/><mark>8 · 17 · 30 · 88 · 113 · 186 · 190번</mark></p></li>
+          <li><span>3</span><p><b>해동병원</b> 정류장 하차 후<br/>도보 2분</p></li>
+        </ol>
+      </div>
       <div><h4>주차</h4><p>교회 주차장 이용 가능<br/>(공간이 협소하니 대중교통을 권장드립니다)</p></div>
     </div>
   </section>
