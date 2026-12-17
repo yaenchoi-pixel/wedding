@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>김한결 · 최예은 결혼합니다</title>
+<title>한결♥예은</title>
 <meta name="description" content="2027년 3월 13일 오후 12시 제일영도교회 예배당" />
 <!-- 카카오톡·문자 링크 미리보기 -->
 <meta property="og:type" content="website" />
-<meta property="og:title" content="김한결 ♥ 최예은 결혼합니다" />
-<meta property="og:description" content="2027년 3월 13일 오후 12시&#10;제일영도교회 예배당" />
+<meta property="og:title" content="한결♥예은" />
+<meta property="og:description" content="2027년 3월 13일 오후 12시&#10;제일영도교회 예배당 💒" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:image" content="https://yaenchoi-pixel.github.io/wedding/og.jpg" />
+<meta property="og:image" content="https://yaenchoi-pixel.github.io/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -313,6 +313,20 @@ select.field{appearance:none;-webkit-appearance:none;background:var(--card) url(
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.fade,.cv{opacity:1;transform:none;transition:none}.postmark{opacity:1;animation:none}}
 </style>
+<script>
+/* 카카오톡 '위치 보기' 버튼 → 네이버 지도 앱으로 바로 연결 (앱이 없으면 네이버 지도 웹) */
+(function(){
+  if(!/[?&]go=map(&|$)/.test(location.search))return;
+  var name="제일영도교회", lat=35.0910980, lng=129.0454424;
+  var app="nmap://place?lat="+lat+"&lng="+lng+"&name="+encodeURIComponent(name)+"&appname="+encodeURIComponent("https://yaenchoi-pixel.github.io");
+  var web="https://map.naver.com/p/search/"+encodeURIComponent(name);
+  var left=false;
+  document.addEventListener("visibilitychange",function(){if(document.hidden)left=true});
+  window.addEventListener("pagehide",function(){left=true});
+  location.href=app;
+  setTimeout(function(){if(!left)location.replace(web)},1600);
+})();
+</script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js" integrity="sha384-zt/G7/KfaRQ9dT/QIkS0ujMtzouJqzuSJcXVQu50x0rl/+mD1dc70AeOejVbMD9E" crossorigin="anonymous" defer></script>
 </head>
 <body>
@@ -914,20 +928,20 @@ const url=()=>location.href.split("?")[0];
 /* 카카오톡 공유 (사진 + '청첩장 보기' / '위치 보기' 버튼)
    KAKAO_JS_KEY 에 카카오 디벨로퍼스 JavaScript 키를 넣으면 버튼 달린 카드로 공유됩니다. */
 const KAKAO_JS_KEY="e9a3927856a741301117b4d1f7259aa1";
-const SITE="https://yaenchoi-pixel.github.io/wedding/";
+const SITE="https://yaenchoi-pixel.github.io/";
 function kakaoReady(){try{if(!KAKAO_JS_KEY||!window.Kakao)return false;if(!Kakao.isInitialized())Kakao.init(KAKAO_JS_KEY);return Kakao.isInitialized()}catch(e){return false}}
 $("shareKakao").onclick=async()=>{
   if(kakaoReady()){
     try{
       Kakao.Share.sendDefault({objectType:"feed",
-        content:{title:"김한결 ♥ 최예은 결혼합니다",description:"2027년 3월 13일 오후 12시\n제일영도교회 예배당",
+        content:{title:"한결♥예은",description:"2027년 3월 13일 오후 12시\n제일영도교회 예배당 💒",
           imageUrl:SITE+"og.jpg",imageWidth:1200,imageHeight:630,link:{mobileWebUrl:SITE,webUrl:SITE}},
         buttons:[{title:"청첩장 보기",link:{mobileWebUrl:SITE,webUrl:SITE}},
-                 {title:"위치 보기",link:{mobileWebUrl:SITE+"#location",webUrl:SITE+"#location"}}]});
+                 {title:"위치 보기",link:{mobileWebUrl:SITE+"?go=map",webUrl:SITE+"?go=map"}}]});
       return;
     }catch(e){}
   }
-  if(navigator.share){try{await navigator.share({title:"김한결 ♥ 최예은 결혼합니다",text:"2027년 3월 13일 오후 12시\n제일영도교회 예배당",url:url()});return}catch(e){if(e.name==="AbortError")return}}
+  if(navigator.share){try{await navigator.share({title:"한결♥예은",text:"2027년 3월 13일 오후 12시\n제일영도교회 예배당 💒",url:url()});return}catch(e){if(e.name==="AbortError")return}}
   toast(await copyText(url())?"링크를 복사했어요. 카카오톡에 붙여넣어 주세요.":"복사에 실패했습니다.")};
 $("copyLink").onclick=async()=>toast(await copyText(url())?"링크가 복사되었습니다.":"복사에 실패했습니다.");
 
