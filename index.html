@@ -86,7 +86,7 @@ section{position:relative;padding:58px 28px;text-align:center}
 .btn--wide{width:100%}
 
 /* ================= COVER ================= */
-.cover{padding:56px 0 40px;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start}
+.cover{padding:56px 0 60px;display:flex;flex-direction:column;justify-content:flex-start}
 .cover__of{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
 .cover__script{margin-top:20px;font-family:var(--script);font-size:31px;line-height:1.35;letter-spacing:.01em}
 .cover__script span{display:block}
@@ -146,7 +146,9 @@ section{position:relative;padding:58px 28px;text-align:center}
 .couple__name{margin-top:10px;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.14em}
 .couple__mid{align-self:center;padding-top:30px}
 .family{padding:50px 28px 54px}
-.family__row{display:grid;grid-template-columns:auto 58px;justify-content:center;align-items:baseline;column-gap:16px;font-size:15px;line-height:2.25}
+.family__list{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:baseline;column-gap:5px;font-size:15px;line-height:2.25}
+.family__row{display:contents}
+.family__row span{text-align:left}.family__row i{font-style:normal;text-align:left;padding-right:12px}
 .family__row b{text-align:left;font-weight:700;letter-spacing:.06em;font-family:var(--sans)!important;font-size:15px;line-height:inherit}
 .family__row span{font-family:var(--sans)}
 .family__bar{width:26px;height:2px;background:var(--ink);margin:30px auto}
@@ -205,7 +207,8 @@ section{position:relative;padding:58px 28px;text-align:center}
 /* ================= LOCATION ================= */
 .loc__name{font-size:18px;font-weight:700;letter-spacing:.02em;margin:0}
 .loc__name i{display:inline-block;width:1px;height:14px;background:var(--light);margin:0 14px;vertical-align:-1px}
-.loc__addr{margin-top:6px;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.loc__addr{position:relative;margin-top:6px;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.loc__addr>button,.loc__addr>svg,.loc__addr>a{position:absolute;left:100%;margin-left:8px;top:50%;transform:translateY(-50%)}
 .loc__copy{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--light)}
 .map{margin:26px -1px 0;background:#efe9dc}
 .map svg{display:block;width:100%;height:auto}
@@ -222,7 +225,7 @@ section{position:relative;padding:58px 28px;text-align:center}
 mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;padding:0 2px}
 .notice{margin:34px 0 0;font-size:15px;line-height:2;font-weight:500}
 .way--em{padding:24px 16px 26px;background:var(--card)}
-.park{list-style:none;margin:10px 0 0;padding:0;font-size:15px;line-height:2.05}
+.park{list-style:none;margin:10px auto 0;padding:0;font-size:15px;line-height:2.05;display:table;text-align:left}
 .park li::before{content:"•";margin-right:7px;color:var(--gray)}
 .park small{font-size:13px;color:var(--gray);margin-left:2px}
 .info{padding:84px 28px 90px}
@@ -231,7 +234,8 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
 .info__card h4{margin:0;font-size:15.5px;font-weight:700}
 .info__head{display:flex;flex-direction:column;align-items:center;gap:12px}
 .info__ico{width:104px;height:81px;display:block}
-.info__head span{position:relative;padding:0 2px;background:linear-gradient(transparent 55%,var(--sky) 55%)}
+.info__head span,.wreath .hl{position:relative;display:inline-block;line-height:1.35;padding:0 3px 1px;background:linear-gradient(var(--sky),var(--sky)) no-repeat left bottom/100% 13px}
+.wreath p b{font-weight:700}
 .info__card p{margin:12px 0 0;font-size:15px;line-height:2.05}
 .info__card b{font-weight:700}
 .info__card .gap{display:block;height:12px}
@@ -289,7 +293,7 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
 .wreath p{margin:0;font-size:15px;line-height:2}
 .acc+.acc{margin-top:10px}
 .acc__head{width:100%;height:62px;background:var(--beige);display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:700}
-.acc__head svg{transition:transform .3s}
+.acc__head{position:relative}.acc__head svg{position:absolute;right:calc(50% - 82px);top:50%;margin-top:-4px;transition:transform .3s}
 .acc.open .acc__head svg{transform:rotate(180deg)}
 .acc__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
 .acc.open .acc__body{grid-template-rows:1fr}
@@ -388,7 +392,6 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
     <div class="cover__when cv" style="transition-delay:.7s">
       <div class="cover__date">2027년 3월 13일 토요일 오후 12시<br/>제일영도교회</div>
     </div>
-      <div class="cover__hint cv" style="transition-delay:1.6s" aria-hidden="true"><span>TOUCH</span><i></i></div>
   </section>
 
   <div class="dots"></div>
@@ -416,9 +419,9 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
   </section>
 
   <section class="family">
-    <div class="fade">
-      <div class="family__row"><span>김정민 · 박미정의 아들</span><b>한결</b></div>
-      <div class="family__row"><span>최수환 · 윤선미의 딸</span><b>예은</b></div>
+    <div class="fade family__list">
+      <div class="family__row"><span>김정민 · 박미정의</span><i>아들</i><b>한결</b></div>
+      <div class="family__row"><span>최수환 · 윤선미의</span><i>딸</i><b>예은</b></div>
     </div>
   </section>
 
@@ -472,7 +475,7 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
       <div class="way--em"><h4>대중교통</h4>
         <ol class="route">
           <li><span>1</span><p>지하철 1호선 <b>남포역</b> 하차 후<br/><b>6번 출구</b>로 나와 주세요</p></li>
-          <li><span>2</span><p>출구 앞 정류장에서 버스 승차<br/><mark>8 · 17 · 30 · 88 · 113 · 186 · 190번</mark></p></li>
+          <li><span>2</span><p>출구 앞 정류장에서 버스 승차<br/><b>8 · 17 · 30 · 88 · 113 · 186 · 190번</b></p></li>
           <li><span>3</span><p><b>해동병원</b> 정류장 하차 후<br/>도보 2분</p></li>
         </ol>
       </div>
@@ -503,7 +506,7 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
   <section class="gift">
     <svg class="gift__dove fade" id="doveArt" viewBox="20 2 100 88" aria-hidden="true"></svg>
     <h2 class="gift__title fade">마음 전하실 곳</h2>
-    <div class="wreath fade"><h4>화환 안내</h4><p>축하의 마음만 감사히 받겠습니다.<br/><mark>화환은 정중히 사양합니다.</mark></p></div>
+    <div class="wreath fade"><h4><span class="hl">화환 안내</span></h4><p>축하의 마음만 감사히 받겠습니다.<br/><b>화환은 정중히 사양합니다.</b></p></div>
     <div class="acc fade" id="accGroom"></div>
     <div class="acc fade" id="accBride"></div>
   </section>
@@ -550,7 +553,7 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
 /* ============ 기본 정보 ============ */
 const WEDDING={y:2027,m:3,d:13,h:12,min:0};
 const ADDRESS="부산 영도구 영봉길 110 제일영도교회";
-const PHOTOS=Array.from({length:11},(_,i)=>`photos/${String(i+1).padStart(2,"0")}.jpg`);          /* 갤러리 큰 사진 */
+const PHOTOS=Array.from({length:14},(_,i)=>`photos/${String(i+1).padStart(2,"0")}.jpg`);          /* 갤러리 큰 사진 */
 const THUMBS=PHOTOS.map(p=>p.replace(".jpg","_t.jpg"));                                           /* 아래 작은 사진 */
 /* 계좌: holder(예금주)가 이름과 다르면 화면에 '예금주'가 따로 표시됩니다. */
 const ACCOUNTS={
