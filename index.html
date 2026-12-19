@@ -1167,6 +1167,15 @@ if(location.hash==="#location")window.addEventListener("load",()=>setTimeout(()=
     else ramp(0,500,()=>au.pause());
   };
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)au.pause();else if(!document.hidden&&playing)au.play().catch(()=>{})});
+  /* 자동 재생: 바로 재생을 시도하고, 휴대폰이 막으면 첫 터치(첫 페이지 TOUCH) 때 시작 */
+  const setOn=v=>{playing=v;btn.classList.toggle("on",v);btn.setAttribute("aria-pressed",v);btn.setAttribute("aria-label",v?"배경음악 끄기":"배경음악 켜기")};
+  let userTouched=false;
+  const autoStart=async()=>{if(playing||userTouched)return;au.preload="auto";if(await tryPlay()){setOn(true);ramp(.6,1200);unbind()}};
+  const onFirst=e=>{if(e.target.closest&&e.target.closest("#bgm")){unbind();return}userTouched=false;autoStart();};
+  const unbind=()=>{["pointerdown","touchend","click","keydown"].forEach(t=>document.removeEventListener(t,onFirst,true))};
+  ["pointerdown","touchend","click","keydown"].forEach(t=>document.addEventListener(t,onFirst,true));
+  btn.addEventListener("click",()=>{userTouched=true;unbind()},true);
+  autoStart();
 })();
 
 /* ============ 확대 막기 (핀치 · 더블탭) ============ */
