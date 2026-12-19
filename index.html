@@ -422,7 +422,7 @@ select.field{appearance:none;-webkit-appearance:none;background:var(--card) url(
     <div class="cover__when cv" style="transition-delay:.7s">
       <div class="cover__date">2027년 3월 13일 토요일 오후 12시<br/>제일영도교회</div>
     </div>
-      <div class="cover__hint cv" style="transition-delay:1.3s" aria-hidden="true"><span>SCROLL</span><i></i></div>
+      <div class="cover__hint cv" style="transition-delay:1.6s" aria-hidden="true"><span>TOUCH</span><i></i></div>
   </section>
 
   <div class="dots"></div>
@@ -1155,12 +1155,15 @@ if(location.hash==="#location")window.addEventListener("load",()=>setTimeout(()=
 
 /* ============ 배경음악 (bgm.mp3, 처음엔 꺼져 있고 버튼을 누르면 재생) ============ */
 (function(){
-  const btn=$("bgm"); const au=new Audio("bgm.mp3"); au.loop=true; au.preload="none"; au.volume=0;
+  const btn=$("bgm"); /* 깃허브에 올린 음악 파일 이름 (먼저 찾고, 없으면 bgm.mp3) */
+  const SONGS=["andriig-wedding-wedding-music-471301.mp3","bgm.mp3"]; let si=0;
+  const au=new Audio(SONGS[0]);
+  const tryPlay=async()=>{for(;;){try{await au.play();return true}catch(e){if(si<SONGS.length-1){au.src=SONGS[++si];au.load()}else return false}}}; au.loop=true; au.preload="none"; au.volume=0;
   let playing=false,fade=null;
   const ramp=(to,ms,done)=>{clearInterval(fade);const from=au.volume,st=Date.now();fade=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fade);done&&done()}},40)};
   btn.onclick=async()=>{
     playing=!playing;btn.classList.toggle("on",playing);btn.setAttribute("aria-pressed",playing);btn.setAttribute("aria-label",playing?"배경음악 끄기":"배경음악 켜기");
-    if(playing){try{await au.play();ramp(.6,800)}catch(e){playing=false;btn.classList.remove("on");toast("음악을 재생할 수 없어요.")}}
+    if(playing){if(await tryPlay())ramp(.6,800);else{playing=false;btn.classList.remove("on");toast("음악을 재생할 수 없어요.")}}
     else ramp(0,500,()=>au.pause());
   };
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)au.pause();else if(!document.hidden&&playing)au.play().catch(()=>{})});
@@ -1176,7 +1179,24 @@ stampAll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -30px 0px"});
 document.querySelectorAll(".fade").forEach(el=>io.observe(el));
 /* ============ ?to=이름 → 편지 봉투 먼저 ============ */
-function startInvite(){requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add("ready"),150));}   /* 참석 의사 자동 팝업은 사용하지 않음 */
+function startInvite(){requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add("ready"),150));lockCover();}
+/* 첫 페이지: 요소가 차례로 떠오른 뒤, 한 번 터치(또는 위로 밀기)하면 2페이지로 내려가며 스크롤이 풀림 */
+function lockCover(){
+  if(location.hash||/[?&]go=map/.test(location.search)||scrollY>40) return;
+  const html=document.documentElement; html.style.overflow="hidden"; document.body.style.overflow="hidden";
+  let done=false,y0=null;
+  const go=()=>{if(done)return;done=true;html.style.overflow="";document.body.style.overflow="";
+    const nx=$("cover").nextElementSibling; (nx&&nx.nextElementSibling||nx).scrollIntoView({behavior:"smooth",block:"start"});
+    off()};
+  const onClick=e=>{if(e.target.closest("#bgm,a,button"))return;go()};
+  const onTS=e=>{y0=e.touches[0].clientY};
+  const onTE=e=>{if(e.target.closest("#bgm"))return;const y=e.changedTouches[0].clientY; if(y0!==null&&(y0-y>25||Math.abs(y0-y)<10))go()};
+  const onWheel=e=>{if(e.deltaY>8)go()};
+  const onKey=e=>{if(["ArrowDown","PageDown"," ","Enter"].includes(e.key))go()};
+  const off=()=>{document.removeEventListener("click",onClick);document.removeEventListener("touchstart",onTS);document.removeEventListener("touchend",onTE);document.removeEventListener("wheel",onWheel);document.removeEventListener("keydown",onKey)};
+  document.addEventListener("click",onClick);document.addEventListener("touchstart",onTS,{passive:true});document.addEventListener("touchend",onTE,{passive:true});
+  document.addEventListener("wheel",onWheel,{passive:true});document.addEventListener("keydown",onKey);
+}   /* 참석 의사 자동 팝업은 사용하지 않음 */
 
 (function(){
   let to="";try{to=(new URLSearchParams(location.search).get("to")||"").trim().slice(0,20)}catch(e){}
