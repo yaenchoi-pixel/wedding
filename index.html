@@ -26,7 +26,8 @@
   --card:#FFFEFB;    /* 카드 */
   --beige:#EAE6DD;
   --ink:#141414;     /* 먹색 */
-  --accent:#6F8796;  /* 블루그레이 포인트 */
+  --accent:#96B8CF;  /* 하늘색 포인트 (청첩장 전체 통일) */
+  --sky:rgba(150,184,207,.5);  /* 형광펜용 같은 하늘색 */
   --red:#7D2027;     /* PANTONE 19-1555 TCX Red Dahlia */
   --wine:var(--red);
   --gray:#66655f;
@@ -85,7 +86,7 @@ section{position:relative;padding:58px 28px;text-align:center}
 .btn--wide{width:100%}
 
 /* ================= COVER ================= */
-.cover{padding:48px 0 64px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.cover{padding:56px 0 40px;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start}
 .cover__of{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
 .cover__script{margin-top:20px;font-family:var(--script);font-size:31px;line-height:1.35;letter-spacing:.01em}
 .cover__script span{display:block}
@@ -107,7 +108,7 @@ section{position:relative;padding:58px 28px;text-align:center}
 .cover__date{font-family:var(--sans);font-size:15px;line-height:1.9;letter-spacing:.01em;color:var(--ink)}
 .cover__ko{margin-top:8px;font-size:13.5px;line-height:1.9;color:var(--gray)}
 
-.cover__hint{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--light)}
+.cover__hint{position:relative;margin-top:52px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--light)}
 .cover__hint i{width:1px;height:26px;background:var(--light);transform-origin:top;animation:hintLine 1.8s ease-in-out infinite}
 @keyframes hintLine{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 /* 첫 화면 요소가 위에서부터 차례로 떠오름 */
@@ -218,7 +219,7 @@ section{position:relative;padding:58px 28px;text-align:center}
 .way div+div{margin-top:30px}
 .way p+p{margin-top:8px}
 .way b{font-weight:700}
-mark{background:linear-gradient(transparent 60%,rgba(111,135,150,.22) 60%);color:inherit;padding:0 2px}
+mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;padding:0 2px}
 .notice{margin:34px 0 0;font-size:15px;line-height:2;font-weight:500}
 .way--em{padding:24px 16px 26px;background:var(--card)}
 .park{list-style:none;margin:10px 0 0;padding:0;font-size:15px;line-height:2.05}
@@ -230,7 +231,7 @@ mark{background:linear-gradient(transparent 60%,rgba(111,135,150,.22) 60%);color
 .info__card h4{margin:0;font-size:15.5px;font-weight:700}
 .info__head{display:flex;flex-direction:column;align-items:center;gap:12px}
 .info__ico{width:104px;height:81px;display:block}
-.info__head span{position:relative;padding:0 2px;background:linear-gradient(transparent 60%,rgba(111,135,150,.22) 60%)}
+.info__head span{position:relative;padding:0 2px;background:linear-gradient(transparent 55%,var(--sky) 55%)}
 .info__card p{margin:12px 0 0;font-size:15px;line-height:2.05}
 .info__card b{font-weight:700}
 .info__card .gap{display:block;height:12px}
@@ -257,41 +258,6 @@ mark{background:linear-gradient(transparent 60%,rgba(111,135,150,.22) 60%);color
 .info__block p{margin:0;font-size:15px;line-height:2}
 .info__block p+p{margin-top:12px}
 .info__card .dots{margin:0}
-
-/* ================= RSVP ================= */
-.rsvp__head{position:relative}
-.rsvp__plant{position:absolute;left:6px;top:-20px;width:58px;height:82px}
-.rsvp__card{background:var(--card);padding:30px 22px 26px;text-align:left;margin-top:-6px}
-.chk{display:inline-flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
-.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1px solid #cbc7bc;border-radius:2px;background:var(--card);margin:0;display:grid;place-items:center}
-.chk input:checked{background:var(--ink);border-color:var(--ink)}
-.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.rsvp__side{display:flex;justify-content:center;gap:56px;margin-bottom:22px}
-.fl{display:block;font-size:14px;font-weight:500;margin:16px 0 8px}
-.fl small{font-weight:400;font-size:12px;color:var(--light);margin-left:2px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{height:48px;border:1px solid #d6d2c8;font-size:15px;color:var(--gray);background:var(--card)}
-.opt.on{border-color:var(--ink);color:#fff;background:var(--ink)}
-.field{width:100%;height:48px;border:1px solid #d6d2c8;padding:0 16px;font-size:16px;background:var(--card);border-radius:0;outline:none}
-.field:focus{border-color:var(--ink)}
-select.field{appearance:none;-webkit-appearance:none;background:var(--card) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8'><path d='M1 1l6 6 6-6' fill='none' stroke='%23141414' stroke-width='1.4'/></svg>") no-repeat right 16px center}
-.agree{margin-top:22px}
-.agree__row{display:flex;align-items:center;justify-content:space-between}
-.agree__row .chk{font-size:13.5px;color:var(--gray)}
-.agree__more{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--gray);transition:transform .3s}
-.agree__more.open{transform:rotate(180deg)}
-.agree__text{margin:10px 0 0;padding:14px;background:var(--bg);font-size:12.5px;line-height:1.85;color:var(--gray)}
-.rsvp .btn{margin-top:26px}
-
-.rsvp__lead{margin:-10px 0 24px;font-size:14.5px;line-height:1.9;color:var(--gray)}
-.rsvp__card .fl:first-of-type{margin-top:0}
-.field.ta{height:auto;min-height:92px;padding:12px 16px;line-height:1.65;resize:none;display:block}
-.rsvp__send{width:100%;margin-top:26px}
-.bsheet__lead{margin:12px 0 18px;text-align:center;font-size:13.5px;line-height:1.8;color:var(--gray)}
-#rsvpPop .rsvp__card{padding:22px 18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.bsheet__foot{display:flex;justify-content:space-between;margin:16px 2px 0;font-size:13px;color:var(--gray)}
-.bsheet__foot button{padding:8px 2px}
-.bsheet__foot button:first-child{text-decoration:underline;text-underline-offset:3px}
 
 /* ================= ENVELOPE (?to=이름) ================= */
 .env{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:#E9E6DF;transition:opacity .8s ease .2s}
@@ -527,17 +493,8 @@ select.field{appearance:none;-webkit-appearance:none;background:var(--card) url(
     <h2 class="title fade">Information</h2>
     <div class="info__card fade">
       <h4 class="info__head"><svg class="info__ico" id="mealArt" viewBox="20 14 80 62" aria-hidden="true"></svg><span>식사 안내</span></h4>
-      <p>식사는 <b>오전 11시</b>부터<br/>예식 후까지 준비되어 있습니다.<span class="gap"></span><mark>예식 전후로 편하신 시간에 나누어</mark><br/>이용해 주시면 감사하겠습니다.</p>
+      <p>식사는 <b>오전 11시</b>부터<br/>예식 후까지 준비되어 있습니다.<span class="gap"></span>예식 전후로 편하신 시간에 나누어<br/>이용해 주시면 감사하겠습니다.</p>
     </div>
-  </section>
-
-  <div class="dots"></div>
-
-  <!-- ================= RSVP ================= -->
-  <section class="rsvp">
-    <div class="rsvp__head"><svg class="eng rsvp__plant" id="engPlant" viewBox="0 0 58 82" aria-hidden="true" hidden></svg><h2 class="title fade">Rsvp</h2></div>
-    <p class="rsvp__lead fade">참석하시는 분들을 위해 정성껏 준비하겠습니다.<br/>참석 여부를 알려 주세요.</p>
-    <div class="fade" id="rsvpPage"></div>
   </section>
 
   <div class="dots"></div>
@@ -571,19 +528,6 @@ select.field{appearance:none;-webkit-appearance:none;background:var(--card) url(
   <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="이전 사진">‹</button>
   <img id="lbImg" alt="" />
   <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="다음 사진">›</button>
-</div>
-
-<!-- 참석 의사 팝업 -->
-<div class="sheetwrap" id="rsvpSheet" aria-hidden="true">
-  <div class="sheetwrap__dim" data-close></div>
-  <div class="bsheet" role="dialog" aria-modal="true" aria-label="참석 의사 전달">
-    <div class="bsheet__grab"></div>
-    <button class="bsheet__x" data-close aria-label="닫기"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.3"/></svg></button>
-    <div class="bsheet__title">Rsvp</div>
-    <p class="bsheet__lead">참석하시는 분들을 위해 정성껏 준비하겠습니다.<br/>참석 여부를 미리 알려 주세요.</p>
-    <div id="rsvpPop"></div>
-    <div class="bsheet__foot"><button type="button" id="rsvpToday">오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>
-  </div>
 </div>
 
 <!-- ?to=이름 : 편지 봉투 -->
@@ -666,15 +610,6 @@ const BIRD="M93 21L87 19.5C84 18.6 81 20 80 22.6C77 26 73 28 68 30C62 22 53 12 4
     s+=`<g transform="translate(${x} ${y}) rotate(${side>0?-58:-122})">`+engrave(`M0 0C${F(L*.32)} ${F(-L*.3)} ${F(L*.26)} ${F(-L*.85)} 0 ${F(-L)}C${F(-L*.26)} ${F(-L*.85)} ${F(-L*.32)} ${F(-L*.3)} 0 0Z`,{angle:0,gap:1.25,lines:.45})+`</g>`;
   });
   if($("sprigL"))$("sprigL").innerHTML=s; if($("sprigR"))$("sprigR").innerHTML=s;
-})();
-/* plant for RSVP */
-(function(){
-  let s="";
-  const r=rng(5);
-  for(let i=0;i<7;i++){const x=20+i*3,h=24+r()*16,bend=(i-3)*5;s+=`<path d="M${x} 80Q${x+bend*.4} ${80-h*.6} ${x+bend} ${80-h}" fill="none" stroke="#1b1a17" stroke-width="${F(1+r())}" stroke-linecap="round"/>`}
-  s+=`<path d="M30 80C30 60 31 40 32 22" fill="none" stroke="#1b1a17" stroke-width="1.3"/>`;
-  for(let i=0;i<9;i++){const y=22+i*4.4,x=32+(i%2?3.5:-3.5);s+=`<circle cx="${x}" cy="${y}" r="${F(2.6-i*.12)}" fill="#1b1a17"/><circle cx="${x+(i%2?1:-1)}" cy="${y-.6}" r=".7" fill="#f8f4eb"/>`}
-  $("engPlant").innerHTML=s;
 })();
 /* butterfly + flower for the photo book */
 const BUTTERFLY=`<g transform="translate(6 4)">`+
@@ -899,7 +834,7 @@ document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("open"))r
   const r=rng(9);
   for(let i=0;i<46;i++){const x=r()*334,y=r()*236,w=14+r()*30,h=10+r()*22;if(y>66&&y<128)continue;s+=`<rect x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" fill="#e7e0d1" rx="1"/>`}
   const coast="M0 74 C60 66 120 84 180 76 S290 70 334 80 L334 118 C270 124 210 110 150 120 S40 128 0 116Z";
-  s+=`<path d="${coast}" fill="#d9dfe2"/>`;
+  s+=`<path d="${coast}" fill="#D3E1EB"/>`;
   s+=`<path d="M0 44 H334" stroke="#fff" stroke-width="7"/><path d="M92 0 V70" stroke="#fff" stroke-width="5"/>`;
   s+=`<path d="M86 50 V128 M98 50 V128" stroke="#fff" stroke-width="3"/><path d="M92 50V128" stroke="#d4cbb9" stroke-width="9" opacity=".7"/>`;
   const main="M92 128 C110 150 170 152 210 150 S290 156 334 172",br="M208 150 C214 172 226 190 236 214";
@@ -953,95 +888,7 @@ function sheet(id){
   w.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",close));
   return {open,close};
 }
-/* ============ RSVP → 구글 시트 ============
-   아래 RSVP_ENDPOINT 에 Apps Script '웹 앱 URL'(https://script.google.com/macros/s/…/exec)을 넣으면
-   응답이 구글 시트에 한 줄씩 저장됩니다. 비어 있으면 화면 안내만 나옵니다. */
-const RSVP_ENDPOINT="https://script.google.com/macros/s/AKfycbx7HR5EEBZFhu_H9o70ddMz5lCkTLv-qSPAB6KLAP1Fty_TiCTivBZegW_XHfPaiktE/exec";
-/* 구글로 보내기: 숨은 폼을 iframe으로 전송 (차단 기능의 영향을 가장 덜 받는 방식).
-   폼 전송이 불가능한 아주 드문 경우에만 sendBeacon 사용. */
-function sendRSVP(data){
-  return new Promise(res=>{
-    try{
-      const name="rsvp_"+Date.now();
-      const ifr=document.createElement("iframe");ifr.name=name;ifr.style.display="none";ifr.setAttribute("aria-hidden","true");
-      const form=document.createElement("form");form.method="POST";form.action=RSVP_ENDPOINT;form.target=name;
-      form.acceptCharset="UTF-8";form.style.display="none";
-      for(const [k,v] of data){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;form.appendChild(i)}
-      document.body.append(ifr,form);
-      let done=false;const fin=()=>{if(done)return;done=true;setTimeout(()=>{form.remove();ifr.remove()},3000);res(true)};
-      ifr.addEventListener("load",fin);setTimeout(fin,3000);
-      form.submit();
-    }catch(e){
-      try{res(!!(navigator.sendBeacon&&navigator.sendBeacon(RSVP_ENDPOINT,data)))}catch(_){res(false)}
-    }
-  });
-}
-/* 참석 의사 입력 칸 (페이지 안 / 팝업 두 곳에서 같이 씀) */
-const RSVP_DONE_KEY="rsvp_done", RSVP_HIDE_KEY="rsvp_hide_date";
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-function rsvpForm(p){
-  return `<form class="rsvp__card" novalidate>
-    <div class="rsvp__side">
-      <label class="chk"><input type="checkbox" name="side" value="신랑측" />신랑측</label>
-      <label class="chk"><input type="checkbox" name="side" value="신부측" />신부측</label>
-    </div>
-    <label><span class="fl">성함</span><input class="field" name="name" maxlength="20" placeholder="성함을 입력해 주세요" autocomplete="name" /></label>
-    <span class="fl">참석 여부</span>
-    <div class="pair" data-group="attend"><button type="button" class="opt" data-v="참석">참석</button><button type="button" class="opt" data-v="미참석">미참석</button></div>
-    <label><span class="fl">인원 <small>(본인 포함)</small></span><select class="field" name="count">${Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join("")}</select></label>
-    <span class="fl">식사 여부</span>
-    <div class="pair" data-group="meal"><button type="button" class="opt" data-v="식사 가능">식사 가능</button><button type="button" class="opt" data-v="식사 불가">식사 불가</button></div>
-    <div class="agree">
-      <div class="agree__row"><label class="chk"><input type="checkbox" name="agree" />개인정보 수집 및 이용 동의</label>
-        <button type="button" class="agree__more" aria-label="내용 보기"><svg width="16" height="9" viewBox="0 0 16 9"><path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button></div>
-      <p class="agree__text" hidden>수집 항목: 성함, 참석 여부, 인원, 식사 여부<br/>이용 목적: 예식 준비(하객 인원 파악)<br/>보유 기간: 예식 종료 후 즉시 파기</p>
-    </div>
-    <button type="button" class="btn rsvp__send">참석 여부 전달하기</button>
-  </form>`;
-}
-function initRSVP(box,onDone){
-  box.innerHTML=rsvpForm();
-  const f=box.querySelector("form"), btn=f.querySelector(".rsvp__send");
-  f.querySelectorAll('input[name="side"]').forEach(c=>c.addEventListener("change",()=>{if(c.checked)f.querySelectorAll('input[name="side"]').forEach(o=>{if(o!==c)o.checked=false})}));
-  f.querySelectorAll(".pair[data-group]").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;g.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===b))}));
-  const more=f.querySelector(".agree__more"),txt=f.querySelector(".agree__text");
-  more.onclick=()=>{txt.hidden=!txt.hidden;more.classList.toggle("open")};
-  let sending=false;
-  btn.addEventListener("click",async()=>{
-    if(sending) return;
-    const side=f.querySelector('input[name="side"]:checked'),att=f.querySelector('[data-group="attend"] .on'),meal=f.querySelector('[data-group="meal"] .on');
-    const name=f.elements["name"].value.trim();
-    if(!side)return toast("신랑측 / 신부측을 선택해 주세요.");
-    if(!name)return toast("성함을 입력해 주세요.");
-    if(!att)return toast("참석 여부를 선택해 주세요.");
-    if(!f.elements["agree"].checked)return toast("개인정보 수집 및 이용에 동의해 주세요.");
-    const data=new URLSearchParams({
-      side:side.value, attend:att.dataset.v, meal:meal?meal.dataset.v:"",
-      name, count:f.elements["count"].value, phone:"", page:location.href.split("?")[0]
-    });
-    if(RSVP_ENDPOINT){
-      sending=true; const label=btn.textContent; btn.textContent="전달 중…"; btn.disabled=true;
-      const ok=await sendRSVP(data);
-      sending=false;btn.textContent=label;btn.disabled=false;
-      if(!ok) return toast("전달에 실패했어요. 잠시 후 다시 시도해 주세요.");
-    }
-    toast(`${name}님의 참석 여부가 전달되었습니다.`);
-    store.set(RSVP_DONE_KEY,"1");
-    f.reset();f.querySelectorAll(".opt.on").forEach(x=>x.classList.remove("on"));
-    onDone&&onDone();
-  });
-}
-const rsvpSheet=sheet("rsvpSheet");
-initRSVP($("rsvpPage"));
-initRSVP($("rsvpPop"),()=>rsvpSheet.close());
-$("rsvpToday").onclick=()=>{store.set(RSVP_HIDE_KEY,new Date().toDateString());rsvpSheet.close()};
-/* 처음 들어오면 2초 뒤 아래에서 올라오는 팝업 (오늘 하루 보지 않기 / 이미 전달한 분은 안 뜸) */
-function scheduleRSVPPopup(){
-  if(store.get(RSVP_DONE_KEY)||store.get(RSVP_HIDE_KEY)===new Date().toDateString())return;
-  if(/[?&]go=map/.test(location.search)||location.hash==="#location")return;
-  setTimeout(rsvpSheet.open,2000);
-}
-
 
 /* ============ 식사 안내: 크레용으로 그린 포크 · 접시 · 나이프 ============ */
 function mealArt(){
@@ -1153,29 +1000,25 @@ $("copyLink").onclick=async()=>toast(await copyText(url())?"링크가 복사되�
 /* '위치 보기'로 들어오면 사진·글꼴이 다 그려진 뒤 위치로 다시 맞춤 */
 if(location.hash==="#location")window.addEventListener("load",()=>setTimeout(()=>$("location").scrollIntoView({block:"start"}),300));
 
-/* ============ 배경음악 (bgm.mp3, 처음엔 꺼져 있고 버튼을 누르면 재생) ============ */
+/* ============ 배경음악: 열자마자 재생 시도, 휴대폰이 막으면 첫 터치에 바로 재생 ============ */
 (function(){
-  const btn=$("bgm"); /* 깃허브에 올린 음악 파일 이름 (먼저 찾고, 없으면 bgm.mp3) */
-  const SONGS=["andriig-wedding-wedding-music-471301.mp3","bgm.mp3"]; let si=0;
-  const au=new Audio(SONGS[0]);
-  const tryPlay=async()=>{for(;;){try{await au.play();return true}catch(e){if(si<SONGS.length-1){au.src=SONGS[++si];au.load()}else return false}}}; au.loop=true; au.preload="none"; au.volume=0;
-  let playing=false,fade=null;
+  const btn=$("bgm");
+  const au=new Audio("andriig-wedding-wedding-music-471301.mp3"); au.loop=true; au.preload="auto";
+  let playing=false,fade=null,userOff=false;
   const ramp=(to,ms,done)=>{clearInterval(fade);const from=au.volume,st=Date.now();fade=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fade);done&&done()}},40)};
-  btn.onclick=async()=>{
-    playing=!playing;btn.classList.toggle("on",playing);btn.setAttribute("aria-pressed",playing);btn.setAttribute("aria-label",playing?"배경음악 끄기":"배경음악 켜기");
-    if(playing){if(await tryPlay())ramp(.6,800);else{playing=false;btn.classList.remove("on");toast("음악을 재생할 수 없어요.")}}
-    else ramp(0,500,()=>au.pause());
-  };
-  document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)au.pause();else if(!document.hidden&&playing)au.play().catch(()=>{})});
-  /* 자동 재생: 바로 재생을 시도하고, 휴대폰이 막으면 첫 터치(첫 페이지 TOUCH) 때 시작 */
   const setOn=v=>{playing=v;btn.classList.toggle("on",v);btn.setAttribute("aria-pressed",v);btn.setAttribute("aria-label",v?"배경음악 끄기":"배경음악 켜기")};
-  let userTouched=false;
-  const autoStart=async()=>{if(playing||userTouched)return;au.preload="auto";if(await tryPlay()){setOn(true);ramp(.6,1200);unbind()}};
-  const onFirst=e=>{if(e.target.closest&&e.target.closest("#bgm")){unbind();return}userTouched=false;autoStart();};
-  const unbind=()=>{["pointerdown","touchend","click","keydown"].forEach(t=>document.removeEventListener(t,onFirst,true))};
-  ["pointerdown","touchend","click","keydown"].forEach(t=>document.addEventListener(t,onFirst,true));
-  btn.addEventListener("click",()=>{userTouched=true;unbind()},true);
-  autoStart();
+  /* play()는 터치 이벤트 안에서 '바로' 불러야 휴대폰이 허용함 */
+  const start=()=>{ if(playing||userOff) return; au.volume=.05; const p=au.play(); setOn(true);
+    (p&&p.then?p:Promise.resolve()).then(()=>{ramp(.6,1200);unbind()}).catch(()=>{ if(!au.paused) return; setOn(false); }); };
+  const evs=["touchend","click","keydown"];
+  const onFirst=e=>{ if(e.target&&e.target.closest&&e.target.closest("#bgm")) return; start(); };
+  const unbind=()=>evs.forEach(t=>document.removeEventListener(t,onFirst,true));
+  evs.forEach(t=>document.addEventListener(t,onFirst,true));
+  btn.onclick=e=>{ e.stopPropagation();
+    if(playing){ userOff=true; setOn(false); ramp(0,400,()=>au.pause()); }
+    else{ userOff=false; start(); } };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)au.pause();else if(!document.hidden&&playing)au.play().catch(()=>{})});
+  start(); /* 허용되는 환경이면 열자마자 재생 */
 })();
 
 /* ============ 확대 막기 (핀치 · 더블탭) ============ */
